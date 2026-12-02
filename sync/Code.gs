@@ -9,7 +9,7 @@
  *      Execute as: Me    Who has access: Anyone
  *    Copy the web app URL.
  * 5. On each device open once:
- *    https://nikovmartin.github.io/movement-reset-app/beta.html#u=<WEB APP URL>&k=<KEY>&d=<device name>
+ *    https://nikovmartin.github.io/movement-reset-app/movement-reset_1.html#u=<WEB APP URL>&k=<KEY>&d=<device name>
  *
  * Every record (session, level change, test result, ...) becomes one row in the "Log" tab.
  * The app reads the json column; the other columns are there so the sheet is easy to read and filter.
