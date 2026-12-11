@@ -454,7 +454,7 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 
 
 <script>
-const VERSION='2.2';
+const VERSION='2.3';
 const CIRC=521;
 
 /* =================== STORAGE + LOG + SYNC =================== */
@@ -1343,6 +1343,8 @@ const TI={
   w_bss:{name:'Split squat, bodyweight',type:'reps',target:'10 per leg',sides:1,cue:'Front shin roughly vertical, lean forward slightly'},
   w_ht:{name:'Hip thrust, empty bar',type:'reps',target:'10',cue:'Squeeze the glutes 2 s at the top. This replaces the glute bridge'},
   w_gob:{name:'Goblet squat, light',type:'reps',target:'10',cue:'Heels on the wedge, knees over the toes, arches up'},
+  bbrdl:{name:'Barbell RDL',type:'reps',target:'6–10',log:1,cue:'First set lighter. Bar close to the legs, soft knees, push the hips back with a flat back, lower until the hamstrings stop stretching (around mid-shin), 3 s down. Stand up by squeezing the glutes'},
+  w_slrdl:{name:'Single-leg RDL, light kettlebell',type:'reps',target:'10 per leg',sides:1,cue:'Warm-up for the barbell RDL. Slow, hips level, both hip bones facing down, feel the hamstring of the standing leg'},
   k_side:{name:'Side kneeling rock',type:'reps',target:'10 per leg',sides:1,cue:'Kneel on one knee, other leg straight out to the side, foot flat and pointing forward. Long spine; shift the hips toward the straight leg and back, 2 s at the end'},
   k_front:{name:'Front kneeling rock',type:'reps',target:'10 per leg',sides:1,cue:'Half-kneeling. Rock the front knee forward over the 2nd–3rd toe, heel down, arch up, 2 s at the end'},
   hcurl:{name:'Ball hamstring curl',type:'reps',target:'8–12',log:'reps',top:12,cue:'On your back, heels on the ball, hips up. Curl the ball in keeping the hips high, roll it out slowly (3 s). At 12 clean reps every set, go single-leg'},
@@ -1377,13 +1379,12 @@ function trDeload(){const t=todayStr();return DELOAD_DAYS.some(([a,b])=>t>=a&&t<
 // internal keys kept from the old app: sun = Thursday legs, fri = old loaded mobility (hidden)
 const WORKOUTS={
   sun:{name:'Thursday lower body',short:'Thursday',kind:'legs',
-    sub:'Lower body for weeks without the coach, about 65 min. Stop 1–2 reps before failure; go heavier when every set hits the top of the range.',
+    sub:'Lower body for weeks without the coach, about 63 min. Stop 1–2 reps before failure; go heavier when every set hits the top of the range.',
     plan:d=>[
-      {name:'Warm-up · side rocks',sets:2,rest:15,roundRest:15,items:['k_side']},
-      {name:'Warm-up · front rocks',sets:2,rest:15,roundRest:20,items:['k_front']},
-      {name:'Round 1',sets:d?2:3,rest:40,items:['rdl','gob','k_side']},
+      {name:'Warm-up',sets:1,rest:15,roundRest:30,items:['k_side','k_front','w_slrdl']},
+      {name:'Round 1',sets:d?2:3,rest:40,items:['bbrdl','gob','k_side']},
       {name:'Round 2',sets:d?2:3,rest:40,items:['bss','ht','sfbal']},
-      {name:'Round 3',sets:2,rest:30,items:['calf','hcurl','walks','copen','stepdown']},
+      {name:'Round 3',sets:2,rest:30,items:['stepdown','calf','hcurl','walks','copen']},
     ]},
   fri:{name:'Sunday loaded mobility',short:'Sunday',kind:'loaded',hidden:1,
     sub:'Old loaded mobility session.',
